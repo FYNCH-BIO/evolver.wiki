@@ -4,7 +4,7 @@ The eVOLVER server runs on the raspberry pi on the eVOLVER unit. It acts as the 
 
 ## Sending commands
 
-To send a command to the server, emit a an event called `command`, passing JSON in the following format:
+To send a command to the server, emit a `command` event, passing JSON in the following format:
 ```json
 {
     "param": "<parameter_name>",
