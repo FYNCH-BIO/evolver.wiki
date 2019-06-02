@@ -32,7 +32,7 @@ The `recurring` field tells the server whether the values should be sent to the 
 The other two fields tell the server how many fields to send to and expect from the Arduino. This is used for error checking, letting it know if any problems occurred during serial communications.
 
 ## Receiving Data from the server
-The server emits a `broadcast` event over websockets with the data it collects every query from the experimental paramters connected and with it"s current configurations for itself and for the experimental parameters connected. It will look like this:
+The server emits a `broadcast` event over websockets with the data it collects every query from the experimental paramters connected and with it's current configurations for itself and for the experimental parameters connected. It will look like this:
 ```json
 {
   "config": {
