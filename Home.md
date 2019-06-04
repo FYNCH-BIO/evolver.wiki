@@ -13,6 +13,17 @@ To send a command to the server, emit a `command` event, passing JSON in the fol
 }
 ```
 
+In python, this will look like this:
+```python
+data = {'param': 'temp', 'value': [4095] * 16, 'immediate': True}
+evolver_ns.emit('command', data, namespace = '/dpu-evolver')
+```
+where `evolver_ns` is configured as the following somewhere in the script:
+```python
+socketIO = SocketIO(EVOLVER_IP, EVOLVER_PORT)
+evolver_ns = socketIO.define(EvolverNamespace, '/dpu-evolver')
+```
+
 If you would also like to change how that experimental parameter is formatted, just add the fields to the json, like this:
 
 ```json
@@ -32,7 +43,25 @@ The `recurring` field tells the server whether the values should be sent to the 
 The other two fields tell the server how many fields to send to and expect from the Arduino. This is used for error checking, letting it know if any problems occurred during serial communications.
 
 ## Receiving Data from the server
-The server emits a `broadcast` event over websockets with the data it collects every query from the experimental paramters connected and with it's current configurations for itself and for the experimental parameters connected. It will look like this:
+The server emits a `broadcast` event over websockets with the data it collects every query from the experimental paramters connected and with it's current configurations for itself and for the experimental parameters connected.
+
+To receive the broadcast, put a class similar to what is shown below in your script. The `on_broadcast` function will be called when a broadcast event from the server is emitted.
+```python
+class EvolverNamespace(BaseNamespace):
+    def on_connect(self, *args):
+        print("Connected to eVOLVER as client")
+
+    def on_disconnect(self, *args):
+        print("Discconected from eVOLVER as client")
+
+    def on_reconnect(self, *args):
+        print("Reconnected to eVOLVER as client")
+
+    def on_broadcast(self, data):
+        print(data)  
+```
+
+ The data will look like this:
 ```json
 {
   "config": {
